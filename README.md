@@ -180,3 +180,10 @@ Lists answer `{ "data": [...], "meta": { "page", "limit", "total", "pages" } }`.
 - A question and its choices are saved together, in one transaction.
 - A set that a game already used is frozen: its questions cannot change (409 QUESTION_SET_IN_USE).
 - The cover is one PNG or JPEG of at most 1 MB (400 INVALID_FILE_TYPE, 413 FILE_TOO_LARGE). The server chooses the file name and serves it at `/uploads/covers/<name>`.
+
+## Gameplay scoring (Week 13)
+
+points = round(1000 × (1 − elapsed / (2 × limit))) for a correct answer. A wrong or late answer scores 0.
+Example: limit 20 s, correct at 10 s → 750. The server measures the time from the moment the question started; the client never sends it.
+One answer per player per question (409 ALREADY_ANSWERED). Ranks share a place on a tie: 1, 2, 2, 4.
+The leaderboard is visible to the host at any time and to a seated player after the game ends.
