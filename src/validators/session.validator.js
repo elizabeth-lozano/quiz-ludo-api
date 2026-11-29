@@ -51,4 +51,19 @@ const patchRules = [
   }),
 ];
 
-module.exports = { codeParam, createRules, statusRules, joinRules, patchRules };
+// The answer carries ONLY these two ids. Time and score are the server's business.
+const answerRules = [
+  codeParam,
+  body('question_id')
+    .exists().withMessage('question_id is required')
+    .bail()
+    .isInt({ min: 1 }).withMessage('question_id must be a positive whole number')
+    .toInt(),
+  body('choice_id')
+    .exists().withMessage('choice_id is required')
+    .bail()
+    .isInt({ min: 1 }).withMessage('choice_id must be a positive whole number')
+    .toInt(),
+];
+
+module.exports = { codeParam, createRules, statusRules, joinRules, patchRules, answerRules };

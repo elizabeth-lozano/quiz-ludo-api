@@ -4,6 +4,7 @@ const playerController = require('../controllers/player.controller');
 const rules = require('../validators/session.validator');
 const validate = require('../middlewares/validate');
 const requireUser = require('../middlewares/require-user');
+const answerController = require('../controllers/answer.controller');
 
 const router = Router();
 
@@ -15,5 +16,6 @@ router.patch('/:code', requireUser('HOST', 'ADMIN'), rules.patchRules, validate,
 router.post('/:code/players', requireUser(), rules.joinRules, validate, playerController.join);
 router.get('/:code/players', rules.codeParam, validate, playerController.list);
 router.get('/:code/question', requireUser(), rules.codeParam, validate, sessionController.question);
+router.post('/:code/answers', requireUser(), rules.answerRules, validate, answerController.submit);
 
 module.exports = router;
