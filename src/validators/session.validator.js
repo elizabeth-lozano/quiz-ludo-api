@@ -34,4 +34,21 @@ const joinRules = [
     .isLength({ min: 2, max: 24 }).withMessage('nickname must be 2 to 24 characters long'),
 ];
 
-module.exports = { codeParam, createRules, statusRules, joinRules };
+// PATCH changes either the status or the question, never both and never neither.
+const patchRules = [
+  codeParam,
+  body('status')
+    .optional()
+    .isIn(['RUNNING', 'CLOSED']).withMessage('status must be RUNNING or CLOSED'),
+  body('current_position')
+    .optional()
+    .isInt({ min: 1 }).withMessage('current_position must be a positive whole number')
+    .toInt(),
+  body().custom((value) => {
+    const sent = ['status', 'current_position'].filter((key) => value && value[key] !== undefined);
+    if (sent.length !== 1) throw new Error('send either status or current_position');
+    return true;
+  }),
+];
+
+module.exports = { codeParam, createRules, statusRules, joinRules, patchRules };
