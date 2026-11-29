@@ -5,6 +5,7 @@ const rules = require('../validators/session.validator');
 const validate = require('../middlewares/validate');
 const requireUser = require('../middlewares/require-user');
 const answerController = require('../controllers/answer.controller');
+const leaderboardController = require('../controllers/leaderboard.controller');
 
 const router = Router();
 
@@ -17,5 +18,6 @@ router.post('/:code/players', requireUser(), rules.joinRules, validate, playerCo
 router.get('/:code/players', rules.codeParam, validate, playerController.list);
 router.get('/:code/question', requireUser(), rules.codeParam, validate, sessionController.question);
 router.post('/:code/answers', requireUser(), rules.answerRules, validate, answerController.submit);
+router.get('/:code/leaderboard', requireUser(), rules.leaderboardRules, validate, leaderboardController.get);
 
 module.exports = router;

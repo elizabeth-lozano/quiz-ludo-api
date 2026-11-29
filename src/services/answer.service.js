@@ -39,7 +39,7 @@ async function submit(code, questionId, choiceId, user) {
       player_id: seat.player_id,
       question_id: current.question_id,
       choice_id: choice.choice_id,
-      round_no: session.current_position,
+      q_index: session.current_position,
       is_correct: choice.is_correct,
       response_time_ms: elapsedMs,
     }, t);

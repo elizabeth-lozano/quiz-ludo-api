@@ -1,4 +1,4 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
 
 // Hub Contract rule 5: a join code is six digits and does not start with 0.
 const codeParam = param('code')
@@ -66,4 +66,12 @@ const answerRules = [
     .toInt(),
 ];
 
-module.exports = { codeParam, createRules, statusRules, joinRules, patchRules, answerRules };
+const leaderboardRules = [
+  codeParam,
+  query('limit')
+    .optional()
+    .isInt({ min: 1, max: 50 }).withMessage('limit must be a whole number from 1 to 50')
+    .toInt(),
+];
+
+module.exports = { codeParam, createRules, statusRules, joinRules, patchRules, answerRules, leaderboardRules };
