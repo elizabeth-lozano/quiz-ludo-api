@@ -43,5 +43,10 @@ module.exports = {  game_sessions_set_id_fkey: {
     status: 409,
     code: 'ALREADY_ANSWERED',
     message: 'You already answered this question.',
-  },};
+  }, 
+  uq_answers_player_question_round: {
+  status: 409,
+  code: 'ALREADY_ANSWERED',
+  message: 'You already answered this question.',
+   },};
 

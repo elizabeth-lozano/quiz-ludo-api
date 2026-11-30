@@ -12,7 +12,7 @@ const GENERIC_CONFLICT = {
 function errorHandler(err, req, res, next) {
   // 1. A database constraint said no: translate it with the team's map.
   const constraint = constraintOf(err);
-  if (constraint) {
+if (constraint) {
     const known = constraintMap[constraint] || GENERIC_CONFLICT;
     return res.status(known.status).json({ error: { code: known.code, message: known.message } });
   }
