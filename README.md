@@ -187,3 +187,18 @@ points = round(1000 × (1 − elapsed / (2 × limit))) for a correct answer. A w
 Example: limit 20 s, correct at 10 s → 750. The server measures the time from the moment the question started; the client never sends it.
 One answer per player per question (409 ALREADY_ANSWERED). Ranks share a place on a tie: 1, 2, 2, 4.
 The leaderboard is visible to the host at any time and to a seated player after the game ends.
+
+## Gameplay (Week 13)
+
+| Verb | URL | Who may call it | Success |
+|---|---|---|---|
+| PATCH | /api/v1/sessions/{code} | The host of that game, or an admin | 200 |
+| GET | /api/v1/sessions/{code}/question | The host, an admin, or a seated player | 200 |
+| POST | /api/v1/sessions/{code}/answers | A seated player | 201 |
+| GET | /api/v1/sessions/{code}/leaderboard?limit=10 | The host any time; a seated player after the game closes | 200 |
+
+**PATCH has two meanings:** `{ "status": "RUNNING" }` starts question 1 and the clock, `{ "status": "CLOSED" }` ends the game (it then appears in /results), and `{ "current_position": N }` moves to the next question only (409 NOT_NEXT_QUESTION, or NO_MORE_QUESTIONS after the last one).
+
+**An answer** carries only `question_id` and `choice_id`. The server measures the time itself. Checks, in order: the game is running (409 SESSION_NOT_RUNNING), the caller is seated (403), it is the current question (409 NOT_CURRENT_QUESTION), the choice belongs to the question (400 CHOICE_NOT_IN_QUESTION), and one answer per player per question (409 ALREADY_ANSWERED). The answer and the score are saved in one transaction.
+
+**The question endpoint never shows which choice is correct.**
