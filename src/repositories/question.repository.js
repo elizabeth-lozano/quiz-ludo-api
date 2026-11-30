@@ -56,6 +56,15 @@ async function closeGap(setId, position, transaction) {
   });
 }
 
+function countBySet(setId) {
+  return Question.count({ where: { set_id: setId } });
+}
+
+// The question at this place in the set, with its choices.
+function findByPosition(setId, position) {
+  return Question.findOne({ where: { set_id: setId, position }, include: withChoices });
+}
+
 module.exports = {
-  findPageBySet, findInSet, maxPosition, create, createChoices, removeChoices, update, remove, closeGap,
+  findPageBySet, findInSet, maxPosition, create, createChoices, removeChoices, update, remove, closeGap, countBySet, findByPosition
 };

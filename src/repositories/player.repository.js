@@ -32,4 +32,13 @@ function markSeen(player) {
   return player.update({ last_seen_at: new Date() });
 }
 
-module.exports = { findSeat, findAllBySession, findRunningSeatElsewhere, create, markSeen };
+// increment() adds to the stored value, so two answers at once never lose points.
+function addScore(playerId, points, transaction) {
+  return Player.increment('score', { by: points, where: { player_id: playerId }, transaction });
+}
+
+function findById(playerId, transaction) {
+  return Player.findByPk(playerId, { transaction });
+}
+
+module.exports = { findSeat, findAllBySession, findRunningSeatElsewhere, create, markSeen, addScore, findById };

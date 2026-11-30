@@ -33,5 +33,15 @@ module.exports = {  game_sessions_set_id_fkey: {
     status: 409,
     code: 'POSITION_CONFLICT',
     message: 'Another question was added at the same moment. Please try again.',
+  },
+  uq_answers_player_question: {
+    status: 409,
+    code: 'ALREADY_ANSWERED',
+    message: 'You already answered this question.',
+  },
+  uq_answers_player_round: {
+    status: 409,
+    code: 'ALREADY_ANSWERED',
+    message: 'You already answered this question.',
   },};
 

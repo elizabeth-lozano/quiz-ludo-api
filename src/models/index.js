@@ -23,6 +23,7 @@ const GameSession = require('./game-session')(sequelize, DataTypes);
 const Player = require('./player')(sequelize, DataTypes);
 const Question = require('./question')(sequelize, DataTypes);
 const Choice = require('./choice')(sequelize, DataTypes);
+const Answer = require('./answer')(sequelize, DataTypes);
 
 // Associations = the relationship lines of your ERD, read in both directions.
 User.hasMany(QuestionSet, { foreignKey: 'host_id' });
@@ -40,4 +41,4 @@ Question.belongsTo(QuestionSet, { foreignKey: 'set_id' });
 Question.hasMany(Choice, { foreignKey: 'question_id', as: 'choices' });
 Choice.belongsTo(Question, { foreignKey: 'question_id' });
 
-module.exports = { sequelize, Sequelize, DataTypes, User, QuestionSet, GameSession, Player, Question, Choice };
+module.exports = { sequelize, Sequelize, DataTypes, User, QuestionSet, GameSession, Player, Question, Choice, Answer };
