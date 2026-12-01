@@ -202,3 +202,9 @@ The leaderboard is visible to the host at any time and to a seated player after 
 **An answer** carries only `question_id` and `choice_id`. The server measures the time itself. Checks, in order: the game is running (409 SESSION_NOT_RUNNING), the caller is seated (403), it is the current question (409 NOT_CURRENT_QUESTION), the choice belongs to the question (400 CHOICE_NOT_IN_QUESTION), and one answer per player per question (409 ALREADY_ANSWERED). The answer and the score are saved in one transaction.
 
 **The question endpoint never shows which choice is correct.**
+
+## How to run the tests
+
+1. Make sure PostgreSQL is running and your `.env` is filled in.
+2. `npm test` runs every test. It builds its own database, `<DB_NAME>_test`, so your own data is never touched.
+3. `npm run test:coverage` also prints how many lines of `src/` the tests ran.

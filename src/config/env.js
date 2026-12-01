@@ -37,12 +37,15 @@ const db = databaseUrl
       password: process.env.DB_PASSWORD,
     };
 
+const isTest = process.env.NODE_ENV === 'test' || process.env.JEST_WORKER_ID !== undefined;
+
 module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT) || 3001,
   hubApiKey: process.env.HUB_API_KEY,
   corsOrigins: process.env.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean),
-  db: { ...db, ssl: process.env.DB_SSL === 'true' },
+  // Under Jest the API uses its own database, <DB_NAME>_test, so tests never touch real data.
+  db: { ...db, name: isTest ? `${db.name}_test` : db.name, ssl: process.env.DB_SSL === 'true' },
   // Week 12: password hashing and login tokens (read by src/security/).
   bcryptRounds: 10, // the bcrypt cost: 2^10 rounds
   jwt: {
