@@ -55,6 +55,16 @@ AI tools: I used an AI assistant to explain errors, to draft code and Postman sc
 - AI tools: I used an AI assistant to explain errors, to draft code and tests that I then added to my project, ran and tested myself, and to check my results.
 
 ## M5 · API documentation and deployment
+- Dates worked: Dec 1, 2026 to Dec 1, 2026 · Time spent: 6 hours
+- Goal: Document every endpoint with OpenAPI and Swagger UI, then put the API live on Render and prove it by playing a whole game there.
+- What I built: src/docs/openapi.yaml, which describes all 26 operations with parameters, request examples and every error response; the docs routes mounted before currentUser, so /api/v1/openapi.json and /api/v1/docs/ answer; the documentation tests; a Render Blueprint from render.yaml (web service and free PostgreSQL); a Postman environment "Render" and a 25-request live smoke test that plays one game; the Live API line, the check badge and the Deploying to Render section in the README.
+- Evidence: https://github.com/elizabeth-lozano/quiz-ludo-api/pull/9 · https://github.com/elizabeth-lozano/quiz-ludo-api/pull/10 · daff0cd feat(docs): mount the OpenAPI and Swagger UI routes · acdc120 (origin/feature/api-docs, feature/api-docs) docs: describe every endpoint in openapi.yaml · b3a5f60 (origin/feature/deploy, feature/deploy) docs: add the live API address and the Render deploy steps
+- Problem I hit: [your real problem. For example: the first Postman run of my live collection said "Empty request URL" and would not start, because the URLs were lost in the import file.]
+- How I solved it: I deleted the broken collection, imported a corrected file whose URLs are plain text, checked that the address bar showed {{baseUrl}}/health, and ran it again: 25 passed. 
+- Decision I made and why: No seed data on the live server. The server starts with npm run start:render, which migrates and creates one admin from the ADMIN_ environment variables, because my demo password would open accounts for anyone who reads the README. The cost is that the live database starts empty, so I must register a host and two players before I can play a game there. Secrets (HUB_API_KEY, CORS_ORIGINS, ADMIN_SCHOOL_ID, ADMIN_PASSWORD) are typed into Render and never written in render.yaml.
+- Changes to my design set: none. The live address is https://quiz-ludo-lozano.onrender.com/api/v1. Render's free database was created on Dec 1, 2026 and expires about Dec 31, 2026. The service sleeps after 15 minutes without requests, and uploaded pictures vanish when it restarts.
+- What I would explain to a classmate: OpenAPI is one file, openapi.yaml, that describes every path and verb of my API: what it needs, what it returns, and every error it can give. Swagger UI reads that file and turns it into a page where anyone can click Authorize, paste a token and try an endpoint, so a frontend teammate never has to read my code. The file must match the real API, so I tried the endpoints in Swagger to check that it does.
+- AI tools: I used an AI assistant to explain errors, to draft the OpenAPI file, Postman collection and deployment steps that I then added to my project, ran and tested myself, and to check my results.
 
 ## M6 · The SE1 portfolio and the release
 
