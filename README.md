@@ -208,3 +208,23 @@ The leaderboard is visible to the host at any time and to a seated player after 
 1. Make sure PostgreSQL is running and your `.env` is filled in.
 2. `npm test` runs every test. It builds its own database, `<DB_NAME>_test`, so your own data is never touched.
 3. `npm run test:coverage` also prints how many lines of `src/` the tests ran.
+
+
+## Live API
+
+Live API: https://quiz-ludo-lozano.onrender.com/api/v1
+
+[![CS 313 check](https://github.com/elizabeth-lozano/quiz-ludo-api/actions/workflows/check.yml/badge.svg)](https://github.com/elizabeth-lozano/quiz-ludo-api/actions/workflows/check.yml)
+
+API documentation (Swagger UI): https://quiz-ludo-lozano.onrender.com/api/v1/docs/
+
+## Deploying to Render
+
+The API runs on Render's free plan, created from `render.yaml` as a Blueprint.
+
+1. On render.com, sign in with GitHub, choose **New → Blueprint**, and select this repository.
+2. Type the four values that are not stored in the file: `HUB_API_KEY`, `CORS_ORIGINS`, `ADMIN_SCHOOL_ID` and `ADMIN_PASSWORD`. Never write them in a file.
+3. Render builds, then `npm run start:render` runs the migrations, creates the first admin from the `ADMIN_` variables and starts the server. No seed data is loaded on the server.
+4. Check `/api/v1/health`: it must say `"database": "up"`.
+
+Free plan limits: the service sleeps after 15 minutes without requests and takes about a minute to wake up. The free database was created on 1 December 2026 and expires 30 days later (about 31 December 2026). Uploaded pictures disappear when the service restarts, because there is no persistent disk.
