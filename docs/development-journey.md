@@ -43,6 +43,16 @@ What I would explain to a classmate: A client can change anything it sends, so i
 AI tools: I used an AI assistant to explain errors, to draft code and Postman scripts that I then added to my project, ran and tested myself, and to check my results. I can explain what each file does.
 
 ## M4 · Automated tests and server preparation
+- Dates worked: Dec 1, 2026 to Dec 1, 2026 · Time spent: 2 hours
+- Goal: Prepare the API for a real server (helmet, CORS, DATABASE_URL, a start script, a named Render blueprint) and prove my rules with automated tests.
+- What I built: helmet and a CORS allowlist in src/app.js; DATABASE_URL and SSL support in src/config/env.js and database.js; the start:render script (migrate, create the admin, start); the Render names in render.yaml. Jest unit tests with jest.mock for pointsFor, rankPlayers, the answer rules and the login rules, and supertest HTTP tests for accounts, the question bank and a whole game, run on their own database.
+- Evidence: https://github.com/elizabeth-lozano/quiz-ludo-api/pull/6 · https://github.com/elizabeth-lozano/quiz-ludo-api/pull/7 · cf7364a feat(security): add helmet and the CORS allowlist · c26b603 feat(config): accept DATABASE_URL and SSL for the server · fcdf7e8 test: add the whole-game HTTP test
+- Problem I hit: My last Postman test expected the code ALREADY_ANSWERED when a player tried to answer the same question twice, but the API returned CONFLICT instead. The database was throwing the constraint `uq_answers_player_question_round`, but my constraint-map.js only knew about `uq_answers_player_question` and `uq_answers_player_round`, so it fell back to the generic CONFLICT response.
+- How I solved it: I opened the terminal log, saw the exact constraint name, and added the missing entry to `src/errors/constraint-map.js After saving, I ran npm run check again and line I turned green (123 requests, 192 tests, 0 failed). Then I committed the fix.
+- Decision I made and why: The tests use their own database, <DB_NAME>_test, chosen in env.js whenever NODE_ENV is test or Jest is running, because the test run wipes and rebuilds its database and my own data must never be touched. The cost is a few extra seconds at the start of every run.
+- Changes to my design set: none.
+- What I would explain to a classmate: A unit test replaces the repositories with jest.mock, so the rule is tested alone and fast, and I can check that nothing was saved when the rule says no. An HTTP test with supertest sends a real request through every layer to a test database.
+- AI tools: I used an AI assistant to explain errors, to draft code and tests that I then added to my project, ran and tested myself, and to check my results.
 
 ## M5 · API documentation and deployment
 
